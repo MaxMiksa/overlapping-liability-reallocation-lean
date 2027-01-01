@@ -51,37 +51,41 @@
   <!-- Row 2 Left: Theorem 2 -->
   <g filter="url(#shadow)">
     <rect x="38" y="212" width="396" height="88" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.6"/>
-    <text x="236" y="236" text-anchor="middle" class="box-title">2. Contribution Clearing Lattice (Theorem 2)</text>
-    <text x="236" y="256" text-anchor="middle" class="box-sub">Knaster–Tarski fixed points, unique net outlay B,</text>
-    <text x="236" y="272" text-anchor="middle" class="box-sub">zero-weight waterfilling &amp; feedback non-lattice witness</text>
-    <text x="236" y="290" text-anchor="middle" class="box-file">ClearingAndReallocation.lean · EligibleWater.lean · FeedbackImage.lean</text>
+    <text x="236" y="230" text-anchor="middle" class="box-title">2. Contribution Clearing Lattice (Theorem 2)</text>
+    <text x="236" y="247" text-anchor="middle" class="box-sub">Knaster–Tarski fixed points, unique net outlay B,</text>
+    <text x="236" y="262" text-anchor="middle" class="box-sub">zero-weight waterfilling &amp; feedback non-lattice witness</text>
+    <text x="236" y="277" text-anchor="middle" class="box-file">ClearingAndReallocation.lean</text>
+    <text x="236" y="291" text-anchor="middle" class="box-file">EligibleWater.lean · FeedbackImage.lean</text>
   </g>
 
   <!-- Row 2 Right: Theorem 3 -->
   <g filter="url(#shadow)">
     <rect x="526" y="212" width="396" height="88" rx="10" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.6"/>
-    <text x="724" y="236" text-anchor="middle" class="box-title">3. Harmonic Absorption &amp; Stability (Theorem 3)</text>
-    <text x="724" y="256" text-anchor="middle" class="box-sub">Nonsingular minimal default subblock, strict-support</text>
-    <text x="724" y="272" text-anchor="middle" class="box-sub">certificate &amp; condition-number-free factor-3 L¹ bound</text>
-    <text x="724" y="290" text-anchor="middle" class="box-file">Absorption.lean · StrictSupport.lean · SettlementContinuity.lean</text>
+    <text x="724" y="230" text-anchor="middle" class="box-title">3. Harmonic Absorption &amp; Stability (Theorem 3)</text>
+    <text x="724" y="247" text-anchor="middle" class="box-sub">Nonsingular minimal default subblock, strict-support</text>
+    <text x="724" y="262" text-anchor="middle" class="box-sub">certificate &amp; condition-number-free factor-3 L¹ bound</text>
+    <text x="724" y="277" text-anchor="middle" class="box-file">Absorption.lean · StrictSupport.lean</text>
+    <text x="724" y="291" text-anchor="middle" class="box-file">SettlementContinuity.lean</text>
   </g>
 
   <!-- Row 3 Left: Theorem K -->
   <g filter="url(#shadow)">
     <rect x="38" y="332" width="396" height="90" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
-    <text x="236" y="356" text-anchor="middle" class="box-title">4. Statutory Dichotomy &amp; Caps (Theorem K)</text>
-    <text x="236" y="376" text-anchor="middle" class="box-sub">Single shared-payer survival dichotomy, PSLRA dual</text>
-    <text x="236" y="392" text-anchor="middle" class="box-sub">denominators [50, 80) &amp; setoff action threshold</text>
-    <text x="236" y="411" text-anchor="middle" class="box-file">StatutoryDichotomy.lean · CapPriority.lean · KCNetwork.lean · ActionCheck.lean</text>
+    <text x="236" y="350" text-anchor="middle" class="box-title">4. Statutory Dichotomy &amp; Caps (Theorem K)</text>
+    <text x="236" y="367" text-anchor="middle" class="box-sub">Single shared-payer survival dichotomy, PSLRA dual</text>
+    <text x="236" y="382" text-anchor="middle" class="box-sub">denominators [50, 80) &amp; setoff action threshold</text>
+    <text x="236" y="397" text-anchor="middle" class="box-file">StatutoryDichotomy.lean · CapPriority.lean</text>
+    <text x="236" y="411" text-anchor="middle" class="box-file">KCNetwork.lean · ActionCheck.lean</text>
   </g>
 
   <!-- Row 3 Right: Theorem 4 -->
   <g filter="url(#shadow)">
     <rect x="526" y="332" width="396" height="90" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.6"/>
-    <text x="724" y="356" text-anchor="middle" class="box-title">5. Chord Visibility &amp; Confluence (Theorem 4)</text>
-    <text x="724" y="376" text-anchor="middle" class="box-sub">General single-valued chord visibility ⇔ confluence,</text>
-    <text x="724" y="392" text-anchor="middle" class="box-sub">regular derivative equivalence &amp; G/F separation</text>
-    <text x="724" y="411" text-anchor="middle" class="box-file">ChordCore.lean · ChordDisclosure.lean · PullbackAndConfluence.lean</text>
+    <text x="724" y="350" text-anchor="middle" class="box-title">5. Chord Visibility &amp; Confluence (Theorem 4)</text>
+    <text x="724" y="367" text-anchor="middle" class="box-sub">General single-valued chord visibility ⇔ confluence,</text>
+    <text x="724" y="382" text-anchor="middle" class="box-sub">regular derivative equivalence &amp; G/F separation</text>
+    <text x="724" y="397" text-anchor="middle" class="box-file">ChordCore.lean · ChordDisclosure.lean</text>
+    <text x="724" y="411" text-anchor="middle" class="box-file">PullbackAndConfluence.lean</text>
   </g>
 
   <!-- Row 4 Left: Theorems 5 & 6 -->
