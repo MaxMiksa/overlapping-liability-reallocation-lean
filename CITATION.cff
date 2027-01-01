@@ -6,6 +6,6 @@ authors:
   - family-names: Kong
     given-names: Zheyuan
     orcid: "https://orcid.org/0009-0003-0213-0845"
-version: "1.0.0"
+version: "1.0.1"
 license: Apache-2.0
 repository-code: "https://github.com/MaxMiksa/overlapping-liability-reallocation-lean"

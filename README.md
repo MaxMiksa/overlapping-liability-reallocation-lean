@@ -27,7 +27,7 @@ With `elan` installed, run from the repository root (Lean v4.19.0 and Mathlib v4
 lake exe cache get && lake build && lake env lean Audit.lean
 ```
 
-[Audit.lean](Audit.lean) checks the types and prints the axiom dependencies of all 9 audited declarations. The two default build targets are `OverlappingLiability` and `Audit`.
+[Audit.lean](Audit.lean) checks the types and prints the axiom dependencies of all 1,581 audited declarations (1,001 theorems and 580 supporting declarations; the table below highlights 9 representative entry points). The two default build targets are `OverlappingLiability` and `Audit`.
 
 ## Paper result ↔ Lean declaration and file
 
@@ -45,7 +45,7 @@ lake exe cache get && lake build && lake env lean Audit.lean
 
 ## AI assistance disclosure
 
-The Lean 4 formalizations in this repository were developed through interaction with generative AI. All statements and proofs are machine-checked by the Lean 4 kernel with standard axioms only (`propext`, `Classical.choice`, `Quot.sound`). The author takes full responsibility for the repository and the accompanying manuscript.
+The Lean 4 formalization scripts in this repository were developed with assistance from GPT 6.3 Astra. All statements and proofs are machine-checked by the Lean 4 kernel with standard axioms only (`propext`, `Classical.choice`, `Quot.sound`). The author independently reviewed and takes full responsibility for the repository and the accompanying manuscript.
 
 ## Citation and license
 
