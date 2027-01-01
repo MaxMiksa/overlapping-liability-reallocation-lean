@@ -4,7 +4,7 @@
 
 Lean 4 formalization of the paper by **Zheyuan Kong**.
 
-100% end-to-end formalization of all 6 main theorems, Theorem K statutory dichotomy, four-loss shared-shortfall strict saving (2 < 3), and setoff comparative-statics action threshold (46 modules, 985 theorems, 1,557 audited declarations) depending solely on standard Lean axioms [propext, Classical.choice, Quot.sound].
+100% end-to-end formalization of all 6 main theorems, Theorem K statutory dichotomy, four-loss shared-shortfall strict saving (2 < 3 across both raw and idle-cell menus, plus exact 5-of-6 visible-pair classification), and setoff comparative-statics action threshold including par-recovery vanishing incentive (46 modules, 1,001 theorems, 1,581 audited declarations) depending solely on standard Lean axioms [propext, Classical.choice, Quot.sound].
 
 Formalization verifies all mathematical propositions conditional on specified statutory and reallocation rules; it does not establish cross-jurisdictional statutory authority or factual docket records.
 

@@ -84,6 +84,14 @@ import OverlappingLiability
 #print axioms ActionCheck.separation
 #check ActionCheck.feasibleAction
 #print axioms ActionCheck.feasibleAction
+#check ActionCheck.unpaidClaims
+#print axioms ActionCheck.unpaidClaims
+#check ActionCheck.parNet
+#print axioms ActionCheck.parNet
+#check ActionCheck.parEndpoints
+#print axioms ActionCheck.parEndpoints
+#check ActionCheck.parSavings
+#print axioms ActionCheck.parSavings
 #check ApplicationBooks.spent
 #print axioms ApplicationBooks.spent
 #check ApplicationBooks.crossed_net
@@ -718,6 +726,30 @@ import OverlappingLiability
 #print axioms FourLossShared.burdenMinimum
 #check FourLossShared.strictSaving
 #print axioms FourLossShared.strictSaving
+#check FourLossShared.moveVisibleIff
+#print axioms FourLossShared.moveVisibleIff
+#check FourLossShared.visible02
+#print axioms FourLossShared.visible02
+#check FourLossShared.visible03
+#print axioms FourLossShared.visible03
+#check FourLossShared.visible12
+#print axioms FourLossShared.visible12
+#check FourLossShared.visible13
+#print axioms FourLossShared.visible13
+#check FourLossShared.visible23
+#print axioms FourLossShared.visible23
+#check FourLossShared.idleBalance
+#print axioms FourLossShared.idleBalance
+#check FourLossShared.extRawEq
+#print axioms FourLossShared.extRawEq
+#check FourLossShared.extEnoughIff
+#print axioms FourLossShared.extEnoughIff
+#check FourLossShared.extTableMinimum
+#print axioms FourLossShared.extTableMinimum
+#check FourLossShared.extBurdenMinimum
+#print axioms FourLossShared.extBurdenMinimum
+#check FourLossShared.extStrictSaving
+#print axioms FourLossShared.extStrictSaving
 #check GapBooks.time_range
 #print axioms GapBooks.time_range
 #check GapBooks.six_cash
@@ -2014,6 +2046,14 @@ import OverlappingLiability
 #print axioms ActionCheck.expected
 #check ActionCheck.saving
 #print axioms ActionCheck.saving
+#check ActionCheck.offsetUnpaid
+#print axioms ActionCheck.offsetUnpaid
+#check ActionCheck.separateUnpaid
+#print axioms ActionCheck.separateUnpaid
+#check ActionCheck.offsetParNet
+#print axioms ActionCheck.offsetParNet
+#check ActionCheck.separateParNet
+#print axioms ActionCheck.separateParNet
 #check ApplicationBooks.crossed
 #print axioms ApplicationBooks.crossed
 #check ApplicationBooks.book
@@ -2304,6 +2344,14 @@ import OverlappingLiability
 #print axioms FourLossShared.center
 #check FourLossShared.move
 #print axioms FourLossShared.move
+#check FourLossShared.ExtCell
+#print axioms FourLossShared.ExtCell
+#check FourLossShared.extRaw
+#print axioms FourLossShared.extRaw
+#check FourLossShared.ExtEnough
+#print axioms FourLossShared.ExtEnough
+#check FourLossShared.extSizes
+#print axioms FourLossShared.extSizes
 #check GapBooks.Rate
 #print axioms GapBooks.Rate
 #check GapBooks.Block

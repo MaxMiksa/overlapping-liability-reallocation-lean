@@ -237,5 +237,92 @@ theorem strictSaving :
     IsLeast (sizes burden) 2 ∧ IsLeast (sizes id) 3 ∧ (2 : ℕ) < 3 :=
   ⟨burdenMinimum, tableMinimum, by decide⟩
 
+/-- Both orientations of each pair are allowed. At the center the two
+creditors have equal claims, so preserving their shares forces equal claims. -/
+theorem moveVisibleIff (i j : Fin 4) (hne : i ≠ j) :
+    burden (move i j) ≠ burden center ↔ ({i,j} : Finset (Fin 4)) ≠ {0,1} := by
+  have pair : ({i,j} : Finset (Fin 4)) = {0,1} ↔
+      (i = 0 ∧ j = 1) ∨ (i = 1 ∧ j = 0) := by
+    revert i j
+    decide
+  rw [Ne, Ne, not_iff_not, pair]
+  constructor
+  · intro eq
+    rw [burdenFormula (moveFeasible i j), burdenFormula centerFeasible] at eq
+    have half := congrArg (fun b : ℝ × Table => b.2 2) eq
+    have pos := (shortfall (moveFeasible i j)).2.2.2.1
+    change 3 + (3 - move i j 2) / claims (move i j) =
+      3 + (3 - center 2) / claims center at half
+    have ratio := (div_eq_iff pos.ne').mp (add_left_cancel half)
+    have same : move i j 2 = move i j 3 := by
+      simp +decide [claims, center] at ratio
+      norm_num at ratio
+      linarith only [ratio]
+    simp only [move, center, Matrix.cons_val] at same
+    split_ifs at same <;> first | omega | norm_num at same
+  · rintro (⟨rfl,rfl⟩ | ⟨rfl,rfl⟩) <;>
+      apply lastTwo (moveFeasible _ _) centerFeasible <;> simp +decide [move]
+
+theorem visible02 : burden (move 0 2) ≠ burden center :=
+  (moveVisibleIff 0 2 (by decide)).mpr (by decide)
+
+theorem visible03 : burden (move 0 3) ≠ burden center :=
+  (moveVisibleIff 0 3 (by decide)).mpr (by decide)
+
+theorem visible12 : burden (move 1 2) ≠ burden center :=
+  (moveVisibleIff 1 2 (by decide)).mpr (by decide)
+
+theorem visible13 : burden (move 1 3) ≠ burden center :=
+  (moveVisibleIff 1 3 (by decide)).mpr (by decide)
+
+theorem visible23 : burden (move 2 3) ≠ burden center :=
+  (moveVisibleIff 2 3 (by decide)).mpr (by decide)
+
+/-- The three active cells per loss: auditor, dedicated payer, idle balance.
+The auditor's own idle balance is fixed at zero. -/
+abbrev ExtCell := Fin 3 × Fin 4
+
+def extRaw (t : Table) (e : ExtCell) : ℝ :=
+  if e.1 = 1 then dedicated t e.2 else t e.2
+
+theorem idleBalance (t : Table) (i : Fin 4) :
+    extRaw t (2,i) = 6 - dedicated t i := by
+  simp +decide [extRaw, dedicated, loss]
+
+theorem extRawEq (t u : Table) (e : ExtCell) :
+    extRaw t e = extRaw u e ↔ t e.2 = u e.2 := by
+  unfold extRaw
+  split <;> simp [dedicated]
+
+def ExtEnough {Y : Type} (f : Table → Y) (Q : Finset ExtCell) : Prop :=
+  ∀ t u, Feasible t → Feasible u → (∀ e ∈ Q, extRaw t e = extRaw u e) → f t = f u
+
+def extSizes {Y : Type} (f : Table → Y) : Set ℕ :=
+  {n | ∃ Q, ExtEnough f Q ∧ Q.card = n}
+
+/-- Replace each question by the auditor's cell on the same path.
+Repeated paths may collapse, but no new question is needed. -/
+theorem extEnoughIff {Y : Type} (f : Table → Y) (Q : Finset ExtCell) :
+    ExtEnough f Q ↔ Enough f (Q.image fun e => (true, e.2)) := by
+  simp only [ExtEnough, Enough, Finset.forall_mem_image, extRawEq, rawEq]
+
+theorem extTableMinimum : IsLeast (extSizes id) 3 := by
+  constructor
+  · exact ⟨{(0,0),(1,1),(2,2)}, (extEnoughIff _ _).mpr
+      (threeSuffice _ (by decide)), by decide⟩
+  · rintro n ⟨Q,hQ,rfl⟩
+    exact le_trans (tableMinimum.2 ⟨_, (extEnoughIff _ _).mp hQ, rfl⟩) card_image_le
+
+theorem extBurdenMinimum : IsLeast (extSizes burden) 2 := by
+  constructor
+  · refine ⟨{(2,2),(2,3)}, (extEnoughIff _ _).mpr ?_, by decide⟩
+    simpa using pairSuffices true true
+  · rintro n ⟨Q,hQ,rfl⟩
+    exact le_trans (burdenMinimum.2 ⟨_, (extEnoughIff _ _).mp hQ, rfl⟩) card_image_le
+
+theorem extStrictSaving :
+    IsLeast (extSizes burden) 2 ∧ IsLeast (extSizes id) 3 ∧ (2 : ℕ) < 3 :=
+  ⟨extBurdenMinimum, extTableMinimum, by decide⟩
+
 end FourLossShared
 end

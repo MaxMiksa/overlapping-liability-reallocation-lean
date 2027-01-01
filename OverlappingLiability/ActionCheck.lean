@@ -50,5 +50,47 @@ theorem feasibleAction (p delta : ℝ) (hp : 0 ≤ p) (hd : 0 < delta) (hu : p+d
     (separation p delta _).mp ?_⟩
   constructor <;> linarith
 
+/-- B's claim against A less the cash received at the cutoff. -/
+def offsetUnpaid (t : ℝ) :=
+  let x := pair t (5-t)
+  debt (both 3) x true - pay (both 3) x 5 * share (both 3) x true
+
+/-- Without setoff B pays its own debt separately. Only A's payment
+reduces B's claim against A. -/
+def separateUnpaid (t : ℝ) := dueA t - rate t * dueA t
+
+theorem unpaidClaims (t : ℝ) (lo : 2 ≤ t) (hi : t ≤ 3) :
+    offsetUnpaid t = 3-t ∧ separateUnpaid t = (4-t)/3 := by
+  obtain ⟨_,zero,face,_⟩ := KC t lo hi
+  obtain ⟨_,_,_,_,_,_,_,paid,_⟩ := KC_separate t lo hi
+  constructor
+  · simp only [offsetUnpaid, face, zero, zero_mul, sub_zero]
+  · rw [separateUnpaid, paid, dueA]
+    ring
+
+def offsetParNet (t : ℝ) := offset t - offsetUnpaid t
+def separateParNet (t : ℝ) := separate t - separateUnpaid t
+
+theorem parNet (t : ℝ) (lo : 2 ≤ t) (hi : t ≤ 3) :
+    offsetParNet t = 3 ∧ separateParNet t = 3 := by
+  obtain ⟨a,b⟩ := unpaidClaims t lo hi
+  obtain ⟨_,_,_,_,off,_⟩ := KC t lo hi
+  obtain ⟨_,_,_,_,_,_,_,_,sep⟩ := KC_separate t lo hi
+  rw [offsetParNet, separateParNet, a, b, offset, off, sep]
+  constructor <;> ring
+
+theorem parEndpoints :
+    offsetParNet 3 = 3 ∧ offsetParNet 2 = 3 ∧
+    separateParNet 3 = 3 ∧ separateParNet 2 = 3 := by
+  have a := parNet 3 (by norm_num) le_rfl
+  have b := parNet 2 le_rfl (by norm_num)
+  exact ⟨a.1,b.1,a.2,b.2⟩
+
+theorem parSavings (p delta : ℝ) :
+    saving offsetParNet p delta = 0 ∧ saving separateParNet p delta = 0 := by
+  obtain ⟨a,b,c,d⟩ := parEndpoints
+  rw [savingFormula, savingFormula, a, b, c, d, sub_self, mul_zero]
+  exact ⟨rfl,rfl⟩
+
 end ActionCheck
 end
