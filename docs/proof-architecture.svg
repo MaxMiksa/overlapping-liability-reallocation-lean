@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 610" width="960" height="610" role="img" aria-label="Proof architecture of the Overlapping Liability and Reallocation Lean 4 formalization">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font: 700 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #475569; }
+      .box-title { font: 700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .box-sub { font: 400 12.2px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #334155; }
+      .box-file { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #475569; }
+      .thm-title { font: 700 14.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #ffffff; }
+      .thm-sub { font: 400 12.2px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #e2e8f0; }
+      .thm-file { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #cbd5e1; }
+      .track-left { font: 700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; letter-spacing: 0.06em; fill: #2563eb; }
+      .track-right { font: 700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; letter-spacing: 0.06em; fill: #15803d; }
+      .arrow { stroke: #64748b; stroke-width: 1.9; fill: none; }
+      .arrow-accent { stroke: #2563eb; stroke-width: 2.1; fill: none; }
+    </style>
+    <marker id="ah" markerWidth="6" markerHeight="4.6" refX="5.4" refY="2.3" orient="auto">
+      <polygon points="0 0, 6 2.3, 0 4.6" fill="#64748b"/>
+    </marker>
+    <marker id="ah-blue" markerWidth="6" markerHeight="4.6" refX="5.4" refY="2.3" orient="auto">
+      <polygon points="0 0, 6 2.3, 0 4.6" fill="#2563eb"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect class="bg" x="0" y="0" width="960" height="610" rx="14" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="480" y="34" text-anchor="middle" class="title">Overlapping Liability &amp; Reallocation — Lean 4 Proof Architecture</text>
+  <text x="480" y="54" text-anchor="middle" class="subtitle">100% end-to-end formalization · Lean 4.19.0 &amp; Mathlib v4.19.0 · standard axioms only</text>
+
+  <!-- Row 1: Foundation -->
+  <g filter="url(#shadow)">
+    <rect x="200" y="72" width="560" height="76" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.6"/>
+    <text x="480" y="96" text-anchor="middle" class="box-title">1. Feasible Payment Box &amp; Recovery Envelopes (Theorem 1)</text>
+    <text x="480" y="116" text-anchor="middle" class="box-sub">Attainable greedy (G) &amp; installment (F) column bounds · nested (N) &amp; proportional (P) release</text>
+    <text x="480" y="136" text-anchor="middle" class="box-file">LedgerAndEnvelopes.lean · WholeOrder.lean · DirectFlow.lean</text>
+  </g>
+
+  <!-- Track Containers -->
+  <rect x="24" y="182" width="424" height="252" rx="12" fill="#f8fbff" stroke="#bfdbfe" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="40" y="201" text-anchor="start" class="track-left">CLEARING &amp; STATUTORY REALLOCATION</text>
+
+  <rect x="512" y="182" width="424" height="252" rx="12" fill="#f7fef9" stroke="#bbf7d0" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="920" y="201" text-anchor="end" class="track-right">ABSORPTION &amp; CHORD VISIBILITY</text>
+
+  <!-- Row 2 Left: Theorem 2 -->
+  <g filter="url(#shadow)">
+    <rect x="38" y="212" width="396" height="88" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.6"/>
+    <text x="236" y="236" text-anchor="middle" class="box-title">2. Contribution Clearing Lattice (Theorem 2)</text>
+    <text x="236" y="256" text-anchor="middle" class="box-sub">Knaster–Tarski fixed points, unique net outlay B,</text>
+    <text x="236" y="272" text-anchor="middle" class="box-sub">zero-weight waterfilling &amp; feedback non-lattice witness</text>
+    <text x="236" y="290" text-anchor="middle" class="box-file">ClearingAndReallocation.lean · EligibleWater.lean · FeedbackImage.lean</text>
+  </g>
+
+  <!-- Row 2 Right: Theorem 3 -->
+  <g filter="url(#shadow)">
+    <rect x="526" y="212" width="396" height="88" rx="10" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.6"/>
+    <text x="724" y="236" text-anchor="middle" class="box-title">3. Harmonic Absorption &amp; Stability (Theorem 3)</text>
+    <text x="724" y="256" text-anchor="middle" class="box-sub">Nonsingular minimal default subblock, strict-support</text>
+    <text x="724" y="272" text-anchor="middle" class="box-sub">certificate &amp; condition-number-free factor-3 L¹ bound</text>
+    <text x="724" y="290" text-anchor="middle" class="box-file">Absorption.lean · StrictSupport.lean · SettlementContinuity.lean</text>
+  </g>
+
+  <!-- Row 3 Left: Theorem K -->
+  <g filter="url(#shadow)">
+    <rect x="38" y="332" width="396" height="90" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
+    <text x="236" y="356" text-anchor="middle" class="box-title">4. Statutory Dichotomy &amp; Caps (Theorem K)</text>
+    <text x="236" y="376" text-anchor="middle" class="box-sub">Single shared-payer survival dichotomy, PSLRA dual</text>
+    <text x="236" y="392" text-anchor="middle" class="box-sub">denominators [50, 80) &amp; setoff action threshold</text>
+    <text x="236" y="411" text-anchor="middle" class="box-file">StatutoryDichotomy.lean · CapPriority.lean · KCNetwork.lean · ActionCheck.lean</text>
+  </g>
+
+  <!-- Row 3 Right: Theorem 4 -->
+  <g filter="url(#shadow)">
+    <rect x="526" y="332" width="396" height="90" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.6"/>
+    <text x="724" y="356" text-anchor="middle" class="box-title">5. Chord Visibility &amp; Confluence (Theorem 4)</text>
+    <text x="724" y="376" text-anchor="middle" class="box-sub">General single-valued chord visibility ⇔ confluence,</text>
+    <text x="724" y="392" text-anchor="middle" class="box-sub">regular derivative equivalence &amp; G/F separation</text>
+    <text x="724" y="411" text-anchor="middle" class="box-file">ChordCore.lean · ChordDisclosure.lean · PullbackAndConfluence.lean</text>
+  </g>
+
+  <!-- Row 4 Left: Theorems 5 & 6 -->
+  <g filter="url(#shadow)">
+    <rect x="38" y="478" width="522" height="104" rx="12" fill="#1e3a8a" stroke="#1e40af" stroke-width="1.8"/>
+    <text x="299" y="504" text-anchor="middle" class="thm-title">Theorems 5 &amp; 6 — Minimal Judgment Information &amp; Impossibility</text>
+    <text x="299" y="525" text-anchor="middle" class="thm-sub">Conflict-hypergraph hitting sets · forest rank · 4-loss shared 2 &lt; 3 saving</text>
+    <text x="299" y="544" text-anchor="middle" class="thm-sub">Value-oracle lower bound · neutrality vs. immediacy &amp; Pareto impossibility</text>
+    <text x="299" y="566" text-anchor="middle" class="thm-file">MinimalDisclosureAndApps.lean · FourLossShared.lean · CycleOracle.lean</text>
+  </g>
+
+  <!-- Row 4 Right: Kernel Audit -->
+  <g filter="url(#shadow)">
+    <rect x="582" y="478" width="340" height="104" rx="12" fill="#0f766e" stroke="#115e59" stroke-width="1.8"/>
+    <text x="752" y="506" text-anchor="middle" class="thm-title">Audit.lean — End-to-End Closure</text>
+    <text x="752" y="529" text-anchor="middle" class="thm-sub">100% coverage · zero sorry · zero custom axioms</text>
+    <text x="752" y="549" text-anchor="middle" class="thm-sub">Every declaration kernel-verified from Mathlib</text>
+    <text x="752" y="569" text-anchor="middle" class="thm-file">propext · Classical.choice · Quot.sound</text>
+  </g>
+
+  <!-- Arrows -->
+  <path class="arrow" d="M 380 148 L 380 165 L 320 165 L 320 210" marker-end="url(#ah)"/>
+  <path class="arrow" d="M 580 148 L 580 165 L 640 165 L 640 210" marker-end="url(#ah)"/>
+  <path class="arrow" d="M 236 300 L 236 330" marker-end="url(#ah)"/>
+  <path class="arrow" d="M 724 300 L 724 330" marker-end="url(#ah)"/>
+  <path class="arrow-accent" d="M 434 256 L 524 256" marker-end="url(#ah-blue)"/>
+  <path class="arrow" d="M 236 422 L 236 476" marker-end="url(#ah)"/>
+  <path class="arrow" d="M 650 422 L 650 454 L 460 454 L 460 476" marker-end="url(#ah)"/>
+  <path class="arrow" d="M 752 422 L 752 476" marker-end="url(#ah)"/>
+  <path class="arrow" d="M 560 530 L 580 530" marker-end="url(#ah)"/>
+</svg>
