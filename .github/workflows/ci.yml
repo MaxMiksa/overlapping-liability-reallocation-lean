@@ -76,7 +76,7 @@ jobs:
           log = Path(sys.argv[1]).read_text(encoding="utf-8")
           source = Path("Audit.lean").read_text(encoding="utf-8")
           names = re.findall(r"^#check\s+(\S+)", source, re.M)
-          rows = re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]+)\]", log)
+          rows = re.findall(r"'([^']+)' (?:depends on axioms:\s*\[([^\]]+)\]|does not depend on any axioms)", log)
           assert names and names == [name for name, _ in rows], (names, rows)
           assert "s" + "orryAx" not in log
           for name, deps in rows:
